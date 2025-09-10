@@ -51,12 +51,13 @@ for (i=0; i<teamMembers.length; i++) {
   /* Per ogni oggetto si crea una card che poi verrà aggiunta tramite innerHTML  e si aggiunge alla var di accumulo vuota*/
 
   cards += `
-  <div class="cardMember d-flex col-4 m-1">
-                    <div class="box-img-card d-flex">
+  <div class="cardMember d-flex justify-content-between col-4 m-1 col-sm-12 col-md-6 col-lg-4">
+  <div class="box-img-card d-flex">
                         <img  src="${member.img}" alt="${member.img}">
 
-                    </div>
-                    <div class="infoMember p-1 text-light">
+                     </div>
+
+                    <div class="infoMember p-2 text-light">
                         <h3>${member.name}</h3>
                         <h5>${member.role}</h4>
                         <span><a href="#">${member.email}</a></span>
@@ -66,3 +67,5 @@ for (i=0; i<teamMembers.length; i++) {
 
   `
 }
+
+CardContainer.innerHTML = cards;
