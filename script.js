@@ -36,3 +36,33 @@ const teamMembers = [
     img: "img/female3.png"
   }
 ];
+
+/* Seleziono il container delle card */
+const CardContainer = document.querySelector(".cardContainer")
+
+/* Si crea una variabile di accumulo per l'output */
+let cards = ""
+/* Ciclo di ogni membro dell'array di oggetti */
+for (i=0; i<teamMembers.length; i++) {
+  /* Si estrae ogni oggetto */
+  const member = teamMembers[i];
+  console.log(member)
+
+  /* Per ogni oggetto si crea una card che poi verrà aggiunta tramite innerHTML  e si aggiunge alla var di accumulo vuota*/
+
+  cards += `
+  <div class="cardMember d-flex col-4 m-1">
+                    <div class="box-img-card d-flex">
+                        <img  src="${member.img}" alt="${member.img}">
+
+                    </div>
+                    <div class="infoMember p-1 text-light">
+                        <h3>${member.name}</h3>
+                        <h5>${member.role}</h4>
+                        <span><a href="#">${member.email}</a></span>
+
+                    </div>
+                 </div>
+
+  `
+}
